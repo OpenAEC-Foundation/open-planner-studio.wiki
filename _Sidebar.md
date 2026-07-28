@@ -14,9 +14,11 @@
 - [Relations & constraints](Relations-and-constraints)
 - [Calendars & hour planning](Calendars-and-hour-planning)
 - [Resources, histogram & leveling](Resources-histogram-and-leveling)
+- [Resource libraries](Resource-libraries)
 - [Baselines & progress](Baselines-and-progress)
 - [Critical path & advanced analysis](Critical-path-and-advanced-analysis)
 - [Import/export](Import-export)
+- [Connecting an AI assistant (MCP)](Connecting-an-AI-assistant)
 - [Reports & printing](Reports-and-printing)
 - [Keyboard shortcuts & controls](Keyboard-shortcuts-and-controls)
 
