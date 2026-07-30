@@ -25,6 +25,47 @@ A flat list of tasks says nothing about how they relate. By indenting a task und
 
 As soon as a task has at least one subtask, it automatically becomes a summary task: its bar in the Gantt chart then spans the full period from the earliest start to the latest finish of all subtasks beneath it, and its own duration and dates can no longer be set independently. A summary task is therefore always a derived value, never a schedule you enter directly — delete or shift the subtasks, and the summary task's bar adjusts itself automatically.
 
+**Collapse and expand.** With a large WBS you'll sometimes want to compact the tree temporarily. The **View** ribbon tab, **Outline** group, has two separate buttons for this — **Collapse** and **Expand** — deliberately not a single toggle, because with a mixed selection (some branches open, others closed) a toggle could never set everything the same way.
+
+- **With a selection**, the buttons act on the selected tasks; only tasks with subtasks are affected, standalone tasks are ignored.
+- **Without a selection**, they act on the whole schedule. Deselect with **Esc**, or click an empty area of the Gantt view.
+- In a grouped view (see *Grouping by codes and fields* further down) the buttons collapse/expand the group bands instead — including nested bands — rather than the tasks.
+
+The arrow in front of a summary task still works as before, to open or close just that one branch.
+
+### Inserting a new task in the right place
+
+New tasks don't have to land at the bottom. Every button and key that creates a task follows the
+same rule:
+
+- **If a task is selected**, the new task goes directly **below** that task — not at the bottom of
+  the whole list. It inherits the level and parent of your selection, so a new task inside a phase
+  stays inside that phase.
+- **If nothing is selected**, it goes at the end, as before.
+- **If several tasks are selected**, it lands below the **bottommost** task of your selection as
+  shown on screen — never in the middle of the selection, and the order in which you clicked them
+  makes no difference.
+
+This applies to the **Task** button and the **Milestone** menu in the **Tasks** ribbon group, and to
+**New task** in the context menu. That ribbon group is on the **Home** tab as well as the **Table**
+tab, with the same three buttons (**Task**, **Milestone**, **Link**), so you no longer have to
+switch tabs to enter tasks.
+
+The keyboard is faster still:
+
+- **Insert** inserts a task **above** the selection.
+- **Ctrl+I** (**Cmd+I** on macOS) inserts a task **below** the selection — usually where you want to
+  go while working down a list.
+
+Both also appear in the shortcut overview (**Ctrl+/**), under the **Structure** category.
+
+**Tree view only.** Inserting above or below is a structural change, and that only makes sense as
+long as the displayed order is the real order. With a filter, a sort or a grouping active, the new
+task would show up somewhere other than where you put it. The app then refuses the insert above/below
+and shows a bar explaining why, with a button that clears the filter, sort and grouping settings in
+one click. The **Task** and **Milestone** buttons keep working in that case, but place the task at
+the end — with the same explanation.
+
 ### Moving tasks without re-indenting
 
 Besides changing a task's level (indent/outdent), you can also swap a task's position within the same level, without changing the structure itself:
