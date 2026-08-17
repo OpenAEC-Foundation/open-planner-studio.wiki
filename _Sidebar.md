@@ -15,6 +15,7 @@
 - [Calendars & hour planning](Calendars-and-hour-planning)
 - [Resources, histogram & leveling](Resources-histogram-and-leveling)
 - [Resource libraries](Resource-libraries)
+- [Occupancy overview](Occupancy-overview)
 - [Baselines & progress](Baselines-and-progress)
 - [Critical path & advanced analysis](Critical-path-and-advanced-analysis)
 - [Import/export](Import-export)
