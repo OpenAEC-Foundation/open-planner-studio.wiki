@@ -19,6 +19,8 @@
 - [Baselines & progress](Baselines-and-progress)
 - [Critical path & advanced analysis](Critical-path-and-advanced-analysis)
 - [Import/export](Import-export)
+- [Opening MS Project (.mpp)](Opening-MS-Project)
+- [Dates as recorded](Dates-as-recorded)
 - [Connecting an AI assistant (MCP)](Connecting-an-AI-assistant)
 - [Reports & printing](Reports-and-printing)
 - [Keyboard shortcuts & controls](Keyboard-shortcuts-and-controls)
