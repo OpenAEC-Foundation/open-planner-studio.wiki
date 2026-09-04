@@ -69,7 +69,7 @@ Curve variation shows up most clearly in the histogram: the same task with the s
 
 ## Resource calendars
 
-A resource can sit on the **Project calendar** (default) or on its own calendar — for example for a subcontractor who's only available four days a week. Set this via the **Calendar** column in the resource panel, or the **Calendar** field on the resource itself. A resource calendar never touches a task's CPM dates (those keep running on the task/project calendar) — it only affects **load** and **leveling**: if a resource doesn't work a day the task needs, that counts as a shortfall in the histogram, and the leveler warns that shifting won't fix that calendar mismatch. See the guide [Calendars & hour planning](Calendars-and-hour-planning) for the full explanation of calendars.
+A resource can sit on the **Project calendar** (default) or on its own calendar — for example for a subcontractor who's only available four days a week. Set this via the **Calendar** column in the resource panel, or the **Calendar** field on the resource itself. A resource calendar never touches a task's CPM dates (those keep running on the task/project calendar) — it only affects **load** and **leveling**: if a resource doesn't work a day the task needs, that counts as a shortfall in the histogram, and the leveler warns that shifting won't fix that calendar mismatch. See the guide [Calendars & hour planning](Calendars-working-days-and-working-hours) for the full explanation of calendars.
 
 ## Reading the histogram
 
@@ -78,6 +78,8 @@ Turn the histogram on via the **Histogram** ribbon group on the **Resources** ta
 To the left of the bars, above the task-table column, sits the **resource picker**: a list with "All resources" at the top and every resource below it, each with a red dot if that resource is overallocated anywhere. Click a name to zoom in on that one resource — the histogram rescales to its load and capacity alone. Click back on "All resources" to see the sum of all resources again. Besides clicking, you can also step through resources with the **Previous**/**Next** buttons in the **Histogram** ribbon group, without touching the picker itself.
 
 Click an overloaded bar and a tooltip shows how many tasks contribute to the load that day, with the first few task names — handy for quickly seeing which combination of tasks causes the overallocation without checking every assignment by hand.
+
+When you select one or more tasks in the Gantt, this temporarily becomes a task context: the resource picker, histogram bars and tooltip use assignments from that selection only. In the same situation, the docked resource panel shows only the matching resources. With Ctrl/Cmd or Shift selection, this is the union of resources from all selected tasks. Clear the selection to restore the full resource list and histogram; a histogram resource you chose manually remains your preference.
 
 If you see "Recalculate (F5) to show the load" instead of bars, the schedule hasn't been (re)calculated since the last change — the histogram, like the critical path, is a snapshot you refresh yourself.
 
@@ -130,6 +132,6 @@ The lesson isn't that leveling "doesn't work" — the algorithm does exactly wha
 
 - Replay the plasterer-overallocation leveling yourself in Nieuwbouw 6 Rijwoningen De Akkers.
 - See the limits of leveling in practice — plus all five resource types, all six curves and the time-phased tower-crane capacity — in Nieuwbouw Appartementencomplex De Vaart.
-- Resources run on calendars — read the guide [Calendars & hour planning](Calendars-and-hour-planning) for resource calendars and hour planning.
+- Resources run on calendars — read the guide [Calendars & hour planning](Calendars-working-days-and-working-hours) for resource calendars and hour planning.
 - Want to set a baseline before you start leveling, so you can see the difference? Read the guide [Baselines & progress](Baselines-and-progress).
 - Leveling can change which tasks are critical — read the guide [Critical path & advanced analysis](Critical-path-and-advanced-analysis) for how to spot that.

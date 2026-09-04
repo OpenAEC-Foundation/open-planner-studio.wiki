@@ -12,7 +12,7 @@
 
 - [Planning & WBS](Planning-and-WBS)
 - [Relations & constraints](Relations-and-constraints)
-- [Calendars & hour planning](Calendars-and-hour-planning)
+- [Calendars, working days & working hours](Calendars-working-days-and-working-hours)
 - [Resources, histogram & leveling](Resources-histogram-and-leveling)
 - [Resource libraries](Resource-libraries)
 - [Occupancy overview](Occupancy-overview)
@@ -24,6 +24,7 @@
 - [Connecting an AI assistant (MCP)](Connecting-an-AI-assistant)
 - [Reports & printing](Reports-and-printing)
 - [Keyboard shortcuts & controls](Keyboard-shortcuts-and-controls)
+- [Task types](Task-types)
 
 **Reference**
 

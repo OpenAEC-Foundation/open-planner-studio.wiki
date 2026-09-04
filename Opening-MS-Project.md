@@ -37,7 +37,7 @@ For **hour-based projects** (tasks that MS Project schedules at hour or minute p
 calendar with, say, a lunch break) durations and working times come along at that precision: a
 2-hour task no longer comes out as 0 days, and start/finish times keep their real time of day
 instead of only the date. Open Planner Studio detects this automatically, per calendar — there's
-nothing to turn on. See [Calendars & hour planning](Calendars-and-hour-planning) for how hour mode
+nothing to turn on. See [Calendars & hour planning](Calendars-working-days-and-working-hours) for how hour mode
 works elsewhere in the app.
 
 ## Opening
@@ -168,7 +168,7 @@ also works Saturdays"). Only the standard weekly pattern and the individual exce
 along; a temporary alternate weekly pattern doesn't. In practice this affects few files — most MS
 Project calendars don't use work weeks — but if you know a calendar has one, double-check it after
 opening, under **Planning → Calendar** — see the guide
-[Calendars & hour planning](Calendars-and-hour-planning).
+[Calendars & hour planning](Calendars-working-days-and-working-hours).
 
 ## What doesn't come along
 
@@ -202,4 +202,4 @@ Planner Studio itself is open source under LGPL-3.0.
 
 - What each export and import format does and doesn't carry: [Import/export](Import-export).
 - Checking working days, hours and holidays after opening:
-  [Calendars & hour planning](Calendars-and-hour-planning).
+  [Calendars & hour planning](Calendars-working-days-and-working-hours).
