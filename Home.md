@@ -12,18 +12,20 @@ runs as a desktop app on Windows, macOS and Linux, and directly in your browser.
 ## Get started
 
 - **[Install & download](Installation)** — desktop builds for Windows, macOS and Linux, or use it straight in the browser.
-- **[Quick Start](Quick-start)** — build your first fully calculated schedule in about 10 minutes.
+- **Tutorials** — seven step-by-step tutorials that build one small project (an extension to a house) in the app itself. Install them from the app: **Help › Tutorials › Install tutorials**.
 - **[Features](Features)** — a complete overview of what the application can do.
 
 ## Documentation
 
-- **Guides** — task-focused walkthroughs: [Planning & WBS](Planning-and-WBS), [Relations & constraints](Relations-and-constraints), [Calendars, working days & working hours](Calendars-working-days-and-working-hours), [Resources, histogram & leveling](Resources-histogram-and-leveling), [Resource libraries](Resource-libraries), [Occupancy overview](Occupancy-overview), [Baselines & progress](Baselines-and-progress), [Critical path & advanced analysis](Critical-path-and-advanced-analysis), [Import/export](Import-export), [Task types](Task-types), [Connecting an AI assistant (MCP)](Connecting-an-AI-assistant), [Reports & printing](Reports-and-printing) and [Keyboard shortcuts & controls](Keyboard-shortcuts-and-controls).
-- **Reference** — per-dialog and per-feature reference articles (see the sidebar).
+The manual is organised by what you want to do at that moment:
+
+- **How-to guides** — get one task done, step by step. Start with [Adding tasks and milestones](Adding-tasks-and-milestones), [Adding relations](Adding-relations), [Creating and assigning a calendar](Creating-and-assigning-a-calendar), [Managing resources](Managing-resources), [Updating progress](Updating-progress) and [Making and printing a report](Making-and-printing-a-report); the sidebar lists them all.
+- **Explanation** — understand why the schedule comes out the way it does: [Planning well](Planning-well), [Critical path and float](Critical-path-and-float), [Relations and lag](Relations-and-lag), [Calendars and working days](Calendars-and-working-days), [Work rules: duration, units and work](Task-types-duration-units-and-work), [Resource leveling](Resource-leveling), [Progress, status date and baseline](Progress-status-date-and-baseline) and more.
+- **Reference** — look something up: [The ribbon, tab by tab](The-ribbon-tab-by-tab), [Task dialog and properties panel](Task-dialog-and-properties-panel), [Settings](App-settings), [Keyboard shortcuts](Keyboard-shortcuts), [Import and export formats](Import-and-export-formats) and more.
 - **[Changelog](Changelog)** — notable changes per release.
 
-The in-app manual behind these same guides (**Help**, or **F1**) has its own language picker — pick
-any of the fourteen supported languages independently of the interface language, with a warning if a
-translation has fallen behind the English source.
+The same manual is built into the app (**Help**, or **F1**), in all 28 interface languages.
+English and Dutch are the sources; an article that is not yet translated shows the English text with a short notice.
 
 ## Contribute
 

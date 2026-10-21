@@ -1,108 +1,127 @@
 # Connecting an AI assistant (MCP)
 
-Open Planner Studio can open itself up to an AI assistant. Turn on AI mode and the app becomes an **MCP server**: an assistant such as Claude connects to the window you have open right now, reads your schedule and can edit it. You watch it happen — every task it adds appears in the Gantt immediately — and anything the assistant does, you undo with a single Ctrl+Z.
+Goal: let an AI assistant read along and work on your schedule, with insight into what it does and with limits that you set yourself.
 
-That is a fundamentally different model from exporting a file, editing it somewhere and importing it back. There is no copy, no intermediate format, and no moment where you and the assistant are looking at different things. This guide covers how to switch it on, how to connect an assistant, what it may and may not do, and what to try when it doesn't work.
+## When you need this
 
-## What you'll learn
+You want an AI assistant to read, analyze or change your schedule. For example to have it draft a first WBS, correct tasks or explain the critical path. That works through the **Model Context Protocol** (MCP): a standard that lets an AI assistant use tools of a program. For this, Open Planner Studio runs a small server on your own computer, the **bridge**. It offers a set of tools, all with a name that starts with `planner_`: reading and changing tasks, relations, resources, calendars, baselines, documents and files. Which ones there are and what they refuse is in [AI tools](AI-tools); why the link works this way is in [How the AI link works](How-the-AI-link-works).
 
-- Switching on AI mode and finding the AI tab.
-- Starting the bridge, and having it start automatically with the app.
-- Connecting an assistant — with a ready-made prompt or a configuration snippet.
-- What an assistant can do to your schedule.
-- The safety controls: pause, read-only, automatic backup and the activity log.
-- What to do when the connection fails.
+The bridge only works in the desktop app. If you turn on AI mode in the browser, you do see the *AI* tab, but the button *Start bridge* is grey with the text *The bridge only works in the desktop app.* The rest of this article is about the desktop app. In the browser, *Back up now* and *Open backup folder* are grey too.
 
-The bridge works **in the desktop app only**. The AI tab is visible in the browser build, but the server itself runs in the desktop shell and cannot start there.
+## Steps
 
-## Switching it on
+### 1. Turn on AI mode
 
-AI mode is off by default. Turn it on at **Settings → Application → Enable AI mode** — through the gear icon, the Settings ribbon tab or File → Settings; all three show the same switch.
+1. Choose *Settings › Project › App settings*. You can also choose *File › App settings*, or the gear at the top.
+2. Choose the tab *Advanced* and turn on *Enable AI mode*. The tab *AI* appears in the ribbon.
+3. If you want the bridge to be live as soon as the app starts, also turn on *Start bridge automatically*. That only switches when AI mode is on and only works in the desktop app. It is off by default, because opening a port is a deliberate choice.
 
-Once it is on, an extra **AI** tab appears in the ribbon. Switch AI mode back off and the tab disappears and a running bridge is stopped immediately — so a server never keeps listening without the tab being there.
+If you turn AI mode off, the bridge stops and the tab *AI* disappears.
 
-Below it sits **Start bridge automatically**. With that on, the server goes live as soon as you open the app, so an assistant can connect without you visiting the AI tab first. It is off by default: opening a listening port on your own machine should be a deliberate choice.
+### 2. Start the bridge
 
-## The AI tab
+1. Go to the tab *AI* and click *Start bridge* under *Server*.
+2. Look at the status next to the button. It says *Off*, *Live on port 3877*, *Port 3877 in use* or *Error*. If starting succeeds, it says *Live on port 3877* and the button is called *Stop bridge*. With *Port 3877 in use* or *Error* the button stays *Start bridge*; see the pitfalls.
 
-The tab has four groups.
+The bridge only listens on your own computer, on one port. By default that is 3877. In the group *Connection* you can choose another one under *Port*, but only while the bridge is stopped.
 
-**Server** — the **Start bridge** (or **Stop bridge**) button with the status next to it: *Off*, *Live on port 3877*, *Port … busy* or *Error*. The same status appears as a coloured dot at the bottom right of the status bar, so you can see whether the bridge is alive from any other tab.
+### 3. Connect the assistant
 
-**Connection** — the port number (only editable while the server is stopped; a running server holds its port), the token, and the **Connect** button. The token is hidden by default; the eye button reveals it, the copy button takes it, and **New token** generates a fresh one. Note that the last one breaks *every* existing connection, since they all carry the old token — which is why the app asks for confirmation first.
+1. Click *Connect* under *Connection*. The window *Connection details* opens.
+2. Choose what your client needs, see below.
+3. The token is hidden. With the eye icon you show it. The copy buttons always copy the real value, even if the screen hides the token.
+4. Have the assistant request the list of tools. That check is also in the connection prompt: it should see the tools with the prefix `planner_`; the expected number is in the connection prompt.
 
-**Safety** — **Pause**, **Read-only**, the **Auto-backup** switch, and the **Back up now** and **Open backup folder** buttons. What they do is described below under *The safety controls*.
+The window offers three ways to connect:
 
-**Activity** — the **Activity panel** button opens a list of every call the assistant makes: timestamp, tool name, how long it took, and whether it succeeded. Expand any row for the arguments and the response. That is your log: you don't have to take the assistant's word for what it did.
+- *Configuration snippet*: a piece of configuration that you paste into the MCP settings of your client.
+- *Connection prompt*: a text that you paste into your AI assistant, after which it connects itself.
+- *Endpoint* and *Authentication*: the separate details. The endpoint is `http://localhost:3877/mcp` with transport *streamable HTTP*. Every request needs a header `Authorization: Bearer` followed by your token. Your client must also support MCP sessions: when it connects, the bridge gives a session code in the header `Mcp-Session-Id`, and it refuses every later request without that code. Claude Code and `mcp-remote` do this by themselves.
 
-## Connecting an assistant
+**Connect again after an update of the app.** If your AI client was already connected to an older version of the app, it does not send a session code yet, and the bridge refuses every request. So connect again after the update: start a new session in Claude Code, and quit Claude Desktop completely and start it again.
 
-Click **Connect**. The window that opens contains four blocks you can copy one by one:
+**Claude Code.** The configuration snippet fits Claude Code directly. Give this command in a terminal, with your own token instead of `<token>`:
 
-1. **Endpoint** — the address the bridge listens on, `http://localhost:3877/mcp` by default. The transport is streamable HTTP.
-2. **Authentication** — the HTTP header that must accompany every request, in the form `Authorization: Bearer …`.
-3. **Configuration snippet** — a ready-made block of JSON to paste into your client's MCP configuration.
-4. **Connection prompt** — a piece of text you paste straight into your assistant; it connects itself and then verifies its own tool list.
+```
+claude mcp add --transport http open-planner-studio http://localhost:3877/mcp --header "Authorization: Bearer <token>"
+```
 
-That last one is the shortest route and works with any assistant that can add MCP servers. The prompt is deliberately vendor-neutral: it names only the address, the token and what the assistant should check afterwards, so it works the same with one provider as with another.
+You can also put the snippet in the file `.mcp.json` in your project folder. Then do not put that file in git, because the token gives access to your plan. A server from `.mcp.json` must be approved the first time in Claude Code.
 
-The connection is complete once the assistant can list its tools. It should see close to forty of them, all starting with `planner_`. If it sees none, the bridge isn't running or the token is wrong.
+**Claude Desktop.** The configuration snippet does not fit Claude Desktop directly. In the file `claude_desktop_config.json` you name a program that Claude Desktop starts itself, not an address. So use the external tool `mcp-remote` in between; it needs Node.js. In Claude Desktop choose *Settings › Developer › Edit Config*, put this in the file (with your own token) and start Claude Desktop again:
 
-The token grants access to the plan you currently have open. Treat it like a password: not in a shared document, not in a chat with other people.
+```
+{
+  "mcpServers": {
+    "open-planner-studio": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "http://localhost:3877/mcp", "--header", "Authorization:${AUTH_HEADER}"],
+      "env": { "AUTH_HEADER": "Bearer <token>" }
+    }
+  }
+}
+```
 
-## What an assistant may do
+The token is in `env` and not in `args` on purpose: on Windows, Claude Desktop breaks an argument that contains a space. A *custom connector* in Claude (*Customize › Connectors*) does not work with the bridge. Claude then connects from the Anthropic cloud, and that cannot reach the bridge on your own computer.
 
-The tools cover roughly everything you do yourself in the app:
+In the group *Connection* there is also the field *Token*. It is a long, random code that the app makes for you and stores on this computer. In the window it says *This token grants access to the open plan. Do not share it with others.* With the icon *New token* you make a new token. The app first asks *Generating a new token breaks all existing connections. Continue?* If the bridge is running, it restarts with the new token and the old one no longer works.
 
-- **Reading** — project overview, task list, a single task in detail, the critical path, resources and their histogram, calendars, baselines, and the comparison against a baseline.
-- **Scheduling** — creating tasks (an entire WBS with phases and subtasks in one go), editing, moving and deleting them; adding, changing and removing relationships; recording progress.
-- **Setting up** — creating and assigning resources, managing calendars and non-working days, saving and activating baselines, levelling.
-- **Managing** — creating, duplicating and switching documents, importing schedule files, and exporting to IFC.
+### 4. See what the AI does
 
-Two things matter more than the list itself.
+1. Click *Activity panel* under *Activity*. In the side column the panel *AI activity* opens.
+2. Every call of the bridge is on a line, the newest at the top: time, what happened, how long it took, and whether it succeeded or not. Click a line to expand *Arguments* and *Response*.
+3. With *Clear* you empty the list. The panel keeps the last 500 calls. As long as nothing has happened, it says *No AI activity yet. Bridge calls will appear here.*
 
-**An assistant can work in a single script.** Instead of calling one tool after another, it can submit a sequence of steps as one whole. That isn't just faster: the entire script becomes one step in your history. If it builds a forty-task schedule with all its relationships in one go, a single Ctrl+Z removes it again. If something structural fails halfway, the whole script is rolled back instead of leaving you with a half-finished schedule.
+With AI mode on, there is a dot with *AI* at the bottom right of the status bar. Its color shows the status of the bridge, and a click on it takes you to the tab *AI*.
 
-**The schedule is recalculated after every change.** The assistant doesn't have to ask for it separately and so cannot accidentally keep working on stale dates.
+### 5. Set limits
 
-## What an assistant may not do
+Under *Safety* are the buttons with which you limit the AI:
 
-The bridge is deliberately narrower than the app. A few things an assistant simply cannot do, even if you ask — it gets a refusal that explains the route that does work. This isn't a child lock: each case is something that reaches beyond the project you happen to be looking at.
+- *Pause*: the AI may temporarily change nothing, reading is still allowed. The bridge stays active. The button becomes *Resume*.
+- *Read-only*: all tools that change something are refused while this is on.
+- *Auto-backup: on*: before the first change by the AI in a document, the app writes an IFC backup. This is on by default. With the button you turn it off, and then it says *Auto-backup: off*. This happens once per document each time you start the bridge.
+- *Back up now*: makes a backup of the active document straight away. Afterwards it says *Backup created:* with the file name.
+- *Open backup folder*: opens the folder with the backups.
 
-**The resource library itself.** An assistant cannot create, change or delete a library resource or calendar. A library is app-wide data shared by all your projects, and edits to it fall outside the ordinary undo history. A single rate change would therefore ripple into projects that aren't even open, with no way to take it back. You do that yourself, under File → Library.
+The backups are in the folder `ai-backups` in the data folder of the app. The app keeps the recent backups and thins out older ones; exactly how is in [AI tools](AI-tools).
 
-**The fixed fields of an inherited resource.** If a resource comes from a library, that library decides what the resource *is*: name, type, description, hourly rate and unit. Those fields appear as plain text in the Resources tab for a reason — you cannot edit them there either — and the assistant can't reach them any more than you can. What the *project* decides stays available to it: max units, time-phased availability, the calendar and crew membership. Ask for a different hourly rate anyway, and the refusal names the two real routes: change it in the library (which then applies to every project), or first detach the resource from the library — after that it is project-owned and fully editable, and the detaching itself is undone with Ctrl+Z.
+### 6. Have the assistant plan well
 
-**Which calendar is the project calendar.** It may edit the contents of that calendar, but swapping which one the project uses is something you do yourself in the calendar library. The same goes for scheduling options such as the multiple-critical-paths setting.
+An assistant only plans well if it knows the planning rules. Why that matters and what is in them, you read in [How the AI link works](How-the-AI-link-works). This is what you do yourself:
 
-**The app itself.** There is no tool for settings, theme, language, extensions or the updater. An assistant changes nothing about how your program is set up.
+1. **Do nothing for the core rules.** They come along when connecting. Whether your client puts them in its system prompt depends on the client.
+2. **Have the guide read.** The connection prompt from the window *Connection details* asks the assistant to read the guide with the tool `planner_get_planning_guide`. If you do not use the prompt, ask yourself: *Read the planning guide with planner_get_planning_guide first, before you change anything.* You can read the guide yourself at `https://open-planner-studio.open-aec.com/agent/planning-guide.md`.
+3. **Optional: install the skills.** This only works with an assistant that supports skills. Put the `SKILL.md` of *goed-plannen* and *progress-update* in `.claude/skills/goed-plannen/SKILL.md` and `.claude/skills/progress-update/SKILL.md` in the project folder the assistant works in, or under `~/.claude/skills/` for every project.
 
-**Files — yes, but within limits.** Importing means it may read a schedule file from your disk, and exporting means it may write an IFC. Writing is confined to your personal folder, and an existing file is never overwritten unless that was asked for explicitly. An export is also not a "save": your document stays marked unsaved in the app, so it cannot replace your project file behind your back.
+You get the files in two ways. Ask the assistant to call the tool `planner_get_planning_guide` with `part` set to `skill`: the response contains both texts and, for each skill, the places where it belongs. Or download them from `https://open-planner-studio.open-aec.com/skills/goed-plannen/SKILL.md` and `https://open-planner-studio.open-aec.com/skills/progress-update/SKILL.md`. If *goed-plannen* is still there from an older version of the app, replace it: that old text is in Dutch and points to the Help article instead of the guide for assistants.
 
-When it asks for the resource list, an assistant immediately sees which resources come from a library, which company they belong to, and which fields are fixed. It doesn't have to run into the wall first to find out.
+Whether the assistant really read the guide you can see in the *Activity panel*: there is then a call of `planner_get_planning_guide`. The final answer it gives should contain a list of assumptions: estimated durations, the chosen breakdown, relations it created itself and every constraint it set. If that list is missing, ask for it. After a progress update following *progress-update*, the answer should name the status date, the new finish date and the variance against the baseline.
 
-## The safety controls
+## Pitfalls and what the app does then
 
-**Pause** keeps the bridge up but refuses every change; reading stays allowed. Useful when you want to do something yourself without dropping the connection.
+**The AI changes something that you want to take back.** Every change by the AI is a step that you undo with *Undo* (Ctrl+Z). A series of changes that the AI passes on as one whole is one step. Afterwards the project is shown as unsaved. After a change the schedule is calculated again, so you do not have to press F5 yourself.
 
-**Read-only** does the same, but as a stance rather than a pause: let an assistant analyse, report on or compare your schedule without being able to change anything.
+**The app refuses a call by the AI.** With *Pause* and *Read-only* the app refuses all changes and reading remains possible, including the recalculation of a stale schedule. If you are in the middle of an edit yourself, such as dragging a bar or typing in a field, the AI gets the dates from before your edit with a notice that they are stale. If you have a dialog open, for example the settings, a task dialog or the welcome window, or presentation mode is on, the app refuses all calls, including reading, until you close the dialog. The AI then gets an error message with the internal name of what is open, for example `showTaskDialog`. Only `planner_get_planning_guide` keeps working, because it does not read your schedule.
 
-**Auto-backup** automatically writes an IFC copy before the first change to a document. That happens once per document per session, so you don't collect a pile of files with every call. **Back up now** does it immediately — handy just before you let an assistant do something drastic. **Open backup folder** takes you to where they live; the app keeps the last ten per document.
+**You switch tabs while the AI is working.** The AI works on the document where its first change landed. If you switch tabs in the meantime, the app refuses its next change until it confirms that it wants to work on the other tab. That way nothing ends up in the wrong project.
 
-On top of that there is the ordinary undo history, which an assistant shares with you. Anything it does, you can undo — and so can the assistant, since undo and redo are in its toolbox too.
+**The AI writes or opens a file.** The AI can write a schedule as an IFC file and open a schedule file as a new tab. It can only do that within your user folder. It only overwrites an existing file if it explicitly asks to.
 
-## When it doesn't work
+**The status is *Port 3877 in use*.** Another program is using the port. The app's message is shown below it. The port field then stays locked (*Only editable while the server is stopped.*), even though the bridge is not running, and there is no stop button. That is a known shortcoming. Until it is fixed: turn *Enable AI mode* off and on again. The status is then back to *Off* and you can choose another port. Then copy the connection details again, because the endpoint contains the port.
 
-**"Port … busy."** Something is already listening on that port. Usually that is a second window of this app: the bridge can serve only one at a time. Close the other window, or pick a different port number while the server is stopped.
+**The client cannot connect after a new token.** A new token breaks all existing connections. Give the client the new token, or paste the configuration snippet again.
 
-**The assistant gets no response, or hangs.** This happens when the window behind the server has gone away or been reloaded. Stop the bridge and start it again; if that doesn't help, restart the app. If you're unsure whether it is still alive, check the status dot in the status bar.
+**You stopped the bridge yourself and it does not start by itself.** *Start bridge automatically* works once each time the app starts. If you stop the bridge yourself, the app does not quietly turn it on again.
 
-**The assistant sees no tools, or reports an access error.** Then the token is wrong. This mostly happens after clicking **New token** once a connection was already established: the assistant is still carrying the old one. Copy the new one from the **Connect** window and update your client's configuration.
+**The tab *AI* is gone.** AI mode is off. Turn it on in step 1.
 
-**Nothing happens although the assistant says it worked.** Check the activity panel for what it actually called and what came back. If there is a refusal, it will almost always name the field that was wrong as well as the alternative.
+**A web page in your browser cannot talk to the bridge.** The bridge refuses every request that comes from a browser, and every request without the right token.
 
-## Further reading
+## See also
 
-- [Baselines & progress](Baselines-and-progress) — what the status date does to your schedule. Worth knowing before you let an assistant set it: it is not merely a reporting date, it also pushes not-yet-started work forward.
-- [Import & export](Import-export) — how IFC, CSV, MS Project and P6 relate to each other.
-- [Settings](Settings) — every setting in one place, including the two AI switches.
+- [Giving feedback](Giving-feedback): if the connection works differently from what is described here, report it.
+- [How the AI link works](How-the-AI-link-works): what the link is, why the assistant works in your open project and what it may not do.
+- [AI tools](AI-tools): all `planner_*` tools by group, the error codes and how long backups are kept.
+- [Planning well](Planning-well): the planning principles; the assistant receives them in an English version with the tools added.
+- [App settings](App-settings): the AI settings.

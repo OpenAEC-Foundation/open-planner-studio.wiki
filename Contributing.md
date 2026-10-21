@@ -13,7 +13,7 @@ welcome.
 | Rendering | HTML5 Canvas 2D |
 | State | Zustand + Immer |
 | Styling | TailwindCSS 4 + component CSS |
-| i18n | react-i18next (14 languages) |
+| i18n | react-i18next (28 languages) |
 | Build | Vite 7 |
 
 The Rust shell is deliberately thin: all IFC parsing and serialization, scheduling and rendering live
@@ -22,7 +22,7 @@ whole app state back to IFC.
 
 ## Prerequisites
 
-- **Node.js** (with npm)
+- **Node.js 22** (with npm)
 - **Rust** plus the [Tauri 2 prerequisites](https://tauri.app/start/prerequisites/) for your OS — only
   needed for the desktop build; the browser build needs Node alone.
 
@@ -30,9 +30,9 @@ whole app state back to IFC.
 
 ```bash
 # Install dependencies
-npm install
+npm ci
 
-# Start the browser dev server (the worktree gets its own reported port)
+# Start the browser dev server — it prints which port it picked
 npm run dev
 
 # Build the production web bundle
@@ -45,10 +45,17 @@ npm run tauri:dev
 npm run tauri:build
 ```
 
+There is no single fixed port: `npm run dev` assigns each worktree its own **fixed** port in the
+3007-3106 range (anchored to the worktree root, so it survives restarts) and stamps it in
+`.claude/launch.json`. Read the port from the dev-server's own output rather than assuming any one
+port number — that lets multiple worktrees run `dev`/`tauri:dev` at the same time without clobbering
+each other's port.
+
 ## Tests
 
 `npm run verify` is the repository gate: it combines strict type checks, linting, all behavioural
-suites (including browser flows), examples, documentation, i18n, dependency-cycle and audit checks.
+suites (including browser flows), examples, documentation, i18n and dependency-cycle checks.
+(`npm run verify:audit` is a separate command, deliberately not part of the gate.)
 Run it before submitting a change:
 
 ```bash
@@ -60,9 +67,9 @@ Use `npm test` to run only the five behavioural suites. For a focused scheduling
 
 ## Project layout
 
-See the repository's `README.md` and `CLAUDE.md` for a tour of the source tree — the main areas are
+See the repository's `README.md` and `AGENTS.md` for a tour of the source tree — the main areas are
 `src/components` (React shell), `src/engine` (Canvas renderer and CPM scheduler), `src/services`
-(IFC, import/export, print, updater), `src/state` (Zustand store) and `src/i18n` (14 languages).
+(IFC, import/export, print, updater), `src/state` (Zustand store) and `src/i18n` (28 languages).
 
 ## Extensions
 

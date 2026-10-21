@@ -10,11 +10,18 @@ bridge and automatic updates.
 - **Critical Path Method (CPM)** — automatic calculation of early/late start and finish dates, total and free float, and the critical path.
 - **Work Breakdown Structure (WBS)** — a hierarchical task structure with collapsible summary tasks.
 - **Relations** — Finish-Start, Start-Start, Finish-Finish and Start-Finish dependencies, each with a
-  lag or lead in work days; relations can attach to milestones as well as ordinary tasks (not to
-  summary tasks, which are flagged as *no effect* if a loaded file already has one).
+  lag or lead in work days; relations can attach to milestones, ordinary tasks and summary tasks. A
+  relation on a summary task is applied to each of its leaf tasks. A task cannot be linked to itself
+  or to its own summary (ancestor); a relation on a summary without any leaf tasks is flagged as
+  *no effect*.
 - **Constraints** — start/finish constraints (such as Start No Earlier Than) for permits, deliveries and fixed dates.
 - **Milestones** — start, finish and mandatory inspection milestones.
 - **Baselines & progress** — capture baselines and track progress against them.
+- **Calculation profiles** — one scheduling engine, three schools: Primavera P6, Microsoft Project and
+  Open Planner Studio. A profile is a named set of conventions (per project, switchable, with custom
+  profiles as templates); the file's own calculation options stay per project.
+- **Dates as recorded** — when the app's own calculation differs from what a P6 or Microsoft Project file
+  recorded, you can show the recorded dates instead and compare.
 
 ## Calendars
 
@@ -27,13 +34,18 @@ bridge and automatic updates.
 - **Resource libraries** — resources and calendars live in a shared, organization-wide library that
   multiple projects draw from; a project shows what it actually uses, with per-item provenance
   (from the library, project-only, or orphaned) and a library/project view toggle. See
-  [Resource libraries](Resource-libraries) in the manual.
+  [The resource library](The-resource-library) in the manual.
 - **Assignments** — assign resources to tasks, with time-phased max-units availability.
+- **Task types and work** — a work rule per task (fixed duration and units, fixed duration and
+  work, fixed work, fixed units — the MS Project task types and P6 duration types) decides which
+  corner of work = remaining duration × units moves when you edit another; remaining work per
+  assignment is editable in hours. Hidden by default; a file that already carries task types shows
+  them. See [Work rules: duration, units and work](Task-types-duration-units-and-work) in the manual.
 - **Histogram & leveling** — a resource histogram plus automatic leveling options, including
   leveling priority per task and leveling within slack only.
 - **Occupancy overview** — for multiple open projects drawing from the same library, a
   cross-document view of where each resource is booked and where the combined booking exceeds
-  company capacity. See [Occupancy overview](Occupancy-overview) in the manual.
+  company capacity. See [Using the occupancy overview](Using-the-occupancy-overview) in the manual.
 
 ## Views & editing
 
@@ -54,7 +66,8 @@ bridge and automatic updates.
 - **IFC 4.3 native** — projects are saved and opened as IFC (buildingSMART); there is no separate project format.
 - **4D BIM ready** — link the schedule to an IFC building model.
 - **Import/export** — CSV, Microsoft Project XML and Primavera P6 XML adapters, plus read-only
-  opening of native Microsoft Project `.mpp` files (save the result as IFC).
+  opening of native Microsoft Project `.mpp` and Primavera P6 `.xer` files (save the result as IFC;
+  the original `.xer` travels inside the IFC as a source archive).
 
 ## AI assistant (MCP)
 
@@ -89,5 +102,5 @@ bridge and automatic updates.
   opt in to writing changed work back to that same file on the same interval.
 - **Automatic updates** — the desktop app updates itself where the install type supports it, and
   shows a one-off "you've just been updated" summary the first time you reopen it afterwards.
-- **14 languages** — Nederlands, English, Français, Deutsch, Español, 中文, Italiano, Português, Polski, Türkçe, العربية, 日本語, 한국어 and فارسی, including right-to-left layout for Arabic and Persian. The in-app manual has its own language picker, independent of the interface language, with a warning when a translation is behind the English source.
+- **28 languages** — Nederlands, English, Français, Deutsch, Español, 中文, Italiano, Português, Polski, Türkçe, العربية, 日本語, 한국어, فارسی, Русский, Українська, Čeština, Slovenčina, Српски, Hrvatski, Български, Magyar, Română, Svenska, Norsk bokmål, Dansk, Suomi and ລາວ, including right-to-left layout for Arabic and Persian. The in-app manual is available in all 28 languages, with its own language picker independent of the interface language; an article that is not yet translated shows the English text with a short notice.
 - **Extensible** — a frontend extension system for importers, ribbon buttons, PDF fonts and more. See [Extensions Authoring](Extensions-Authoring).
