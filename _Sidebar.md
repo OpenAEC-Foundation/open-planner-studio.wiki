@@ -56,7 +56,7 @@ Step-by-step tutorials live in the app: install the Tutorials extension via Help
 - [Managing and sharing resource libraries](Managing-and-sharing-resource-libraries)
 - [Using the occupancy overview](Using-the-occupancy-overview)
 - [Installing and managing an extension](Installing-and-managing-an-extension)
-- [Connecting an AI assistant (MCP)](Connecting-an-AI-assistant)
+- [Connecting an MCP client](Connecting-an-MCP-client)
 - [Giving feedback](Giving-feedback)
 - [Updating the app](Updating-the-app)
 
@@ -75,7 +75,7 @@ Step-by-step tutorials live in the app: install the Tutorials extension via Help
 - [Files and formats](Files-and-formats)
 - [Dates as recorded](Dates-as-recorded)
 - [The resource library](The-resource-library)
-- [How the AI link works](How-the-AI-link-works)
+- [How the MCP link works](How-the-MCP-link-works)
 
 **Reference**
 
@@ -85,7 +85,7 @@ Step-by-step tutorials live in the app: install the Tutorials extension via Help
 - [Resource panel](Resource-panel)
 - [Table columns](Table-columns)
 - [Notifications and warnings](Notifications-and-warnings)
-- [AI tools (planner_*)](AI-tools)
+- [MCP tools (planner_*)](MCP-tools)
 - [Keyboard shortcuts](Keyboard-shortcuts)
 - [Right-click menus](Right-click-menus)
 - [App settings](App-settings)

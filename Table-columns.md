@@ -35,7 +35,7 @@ By default the table next to the Gantt shows *WBS*, *Task name* and *Duration*. 
 - **Split gaps** — the number of breaks, as `Split gaps: 2`, or a dash. Read-only; you edit them in the *Properties* panel.
 - **Task type** — the task type of the task; empty is the project default. Editable with a list, but empty and read-only on a milestone, summary task or hammock. Only visible in the picker when the task types are visible (*Use task types*, or the file carries task types).
 - **Hammock (derived duration)** — whether the task is a hammock. Editable, except on a milestone or summary task.
-- **Calendar** — the id of the task's own calendar; empty (—) is the project calendar. You type or pick an id from the suggestions; an unknown id is refused. Note: the cell currently shows the internal id instead of the name; better pick a calendar in the *Properties* panel.
+- **Calendar** — the name of the task's calendar. Without its own calendar, the cell shows *Project calendar* followed by the name. Open the cell and choose a calendar by name; choose *Project calendar* to follow the project's calendar again. The stored value and copy/paste still use the calendar id, so identical names are not confused. An unknown id remains visible as a fallback and can be replaced by a valid choice.
 - **Duration type** — *Work time* (the duration counts in working days or working hours of the calendar) or *Elapsed time* (the duration counts in continuous clock time, without a calendar). Editable.
 - **Duration unit** — *Days* or *Hours*. Editable except on a summary task, hammock or milestone; switching only works if the conversion is exact and *Enable hour planning* is on.
 - **Duration** — the duration of the task, in the unit of the task or according to *Duration display*. Editable: type `5d`, `12h` or `1h 30m`; also a number in the unit of the task. Read-only on a summary task, a hammock and a milestone with duration 0.
@@ -57,7 +57,7 @@ By default the table next to the Gantt shows *WBS*, *Task name* and *Duration*. 
 
 - **Predecessors** — the predecessors, as `WBS type±lag`, separated by `; `, for example `1.2 FS+2d`. Editable by typing the same form. You do not add an external relation here but with *Planning › Relations › Link › Add external relation…*.
 - **Successors** — the successors, in the same form. Editable.
-- **Driving** — the relations that determine the date of this task, as `← 1.2` (predecessor) or `→ 1.4` (successor). Read-only; outdated until *Calculate*.
+- **Driving** — the relations that determine the date of this task, as `← 1.2` (predecessor) or `→ 1.4` (successor). *Unknown* means no calculation is available, including in *Dates as recorded*. After a successful calculation, `—` means none of this task's relationships are driving. In *Predecessors* and *Successors*, a question mark shows the unknown status and a lightning bolt shows a driving relationship; without an icon, the internal relationship has been calculated and is not driving. Point at the task reference for an explanation. Read-only; after a change, previous results remain, outdated until *Calculate*.
 - **Free float** (in the category *Relations*) — the free float per relation, as `← 1.2: 3d`. Not the same column as *Free float* under *Calculated*, which shows the float of the task itself. Read-only.
 - **Warnings** — warnings per relation, for example *Out of sequence* or *Not included in the calculation*. Read-only. See [Notifications and warnings](Notifications-and-warnings).
 

@@ -60,11 +60,11 @@ A change takes effect immediately. There is no *Apply* button and no *Cancel*.
 
 ## Advanced tab
 
-**Show an explanation after opening** — one checkbox per format: *Primavera file (.xer)*, *MS Project file (.mpp)*, *MS Project XML*, *Primavera P6 XML* and *CSV file*. Default: all on. Effect: on shows a window with a short explanation of the format after you open such a file: what the app took over, what it did not, and how saving and writing back work. *Don't show again for …* in that window clears the checkbox here; here you turn it back on. An IFC file, an example and a project that an AI assistant or an extension opens never get this explanation. Where: *Advanced*, under *Show an explanation after opening*. See [Opening and saving a file](Opening-and-saving-a-file).
+**Show an explanation after opening** — one checkbox per format: *Primavera file (.xer)*, *MS Project file (.mpp)*, *MS Project XML*, *Primavera P6 XML* and *CSV file*. Default: all on. Effect: on shows a window with a short explanation of the format after you open such a file: what the app took over, what it did not, and how saving and writing back work. *Don't show again for …* in that window clears the checkbox here; here you turn it back on. An IFC file, an example and a project that an MCP client or an extension opens never get this explanation. Where: *Advanced*, under *Show an explanation after opening*. See [Opening and saving a file](Opening-and-saving-a-file).
 
-**Enable AI mode** — lets an AI assistant work with your schedule. Default: off. Effect: on shows the *AI* tab with the MCP bridge, so an AI assistant can work with your schedule over the Model Context Protocol. Off hides the tab and stops the bridge. Where: *Advanced*, under *AI mode*. See [Connecting an AI assistant (MCP)](Connecting-an-AI-assistant).
+**Allow MCP connection** — lets an MCP client work with your schedule. Default: off. Effect: on shows the *MCP* tab with the MCP bridge, so an MCP client can work with your schedule over the Model Context Protocol. Off hides the tab and stops the bridge. Where: *Advanced*, under *MCP connection*. See [Connecting an MCP client](Connecting-an-MCP-client).
 
-**Start bridge automatically** — starts the MCP bridge when the app starts. Can only be switched on when *Enable AI mode* is on. Default: off. Effect: the bridge is live straight away, so an AI client can connect without you first opening the *AI* tab. This only works in the desktop app, and once per start: if you switch the bridge off yourself afterwards, it does not start again. Where: *Advanced*, under *AI mode*.
+**Start bridge automatically** — starts the MCP bridge when the app starts. Can only be switched on when *Allow MCP connection* is on. Default: off. Effect: the bridge is live straight away, so an MCP client can connect without you first opening the *MCP* tab. This only works in the desktop app, and once per start: if you switch the bridge off yourself afterwards, it does not start again. Where: *Advanced*, under *MCP connection*.
 
 **Enable debug terminal** — a log panel for troubleshooting. Default: off. Effect: on puts a terminal button in the status bar, which shows or hides the log panel. Off closes the panel. Where: *Advanced*, under *Debug terminal*.
 
@@ -78,7 +78,9 @@ A change takes effect immediately. There is no *Apply* button and no *Cancel*.
 
 **Start tour** — the introductory tour again. Effect: closes the *App settings* window and starts the tour from the first step. Where: *Advanced*, under *Tour*.
 
-**Version** — the version number of the app, with two buttons. *Check for updates* opens the update window. *What's new* shows the news of the current version. Where: *Advanced*, under *Version*.
+**Version** — the version number of the app, with two buttons. *Check for updates* opens the update window. *What's new* shows the news of the current version. With an AUR installation (Arch Linux), update through your package manager (for example `yay -Syu`), rather than through the app. Where: *Advanced*, under *Version*.
+
+An automatically detected update waits until the welcome screens and any active tutorial guide have closed. You can still check manually using the button.
 
 **Show classic view buttons** — a replaced feature, under *Legacy features*. Default: off. Effect: on puts a group *Display* back on the *View* tab with the separate buttons *Columns…*, *Filter…*, *Group…* and *Sort…*. They have been replaced by the plus in the table header, the layout buttons and the layout window. Where: *Advanced*, under *Legacy features*.
 

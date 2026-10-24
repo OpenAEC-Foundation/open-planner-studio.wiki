@@ -161,5 +161,5 @@ If you want *Roofing* finished on Friday 18 June, put a deadline there. Nothing 
 - [Progress, status date and baseline](Progress-status-date-and-baseline): what the status date does and how to read variance.
 - [Adding tasks and milestones](Adding-tasks-and-milestones): entering the milestones and tasks.
 - [Adding relations](Adding-relations): linking tasks together.
-- [Connecting an AI assistant (MCP)](Connecting-an-AI-assistant): an assistant that plans by these principles.
+- [Connecting an MCP client](Connecting-an-MCP-client): an MCP client that plans by these principles.
 - [Notifications and warnings](Notifications-and-warnings): all warnings in one place.
