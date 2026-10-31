@@ -31,7 +31,7 @@ Choose the way that suits your situation. They give the same result.
 2. Drag the slider *Progress (%)* to the percentage that is done.
 3. If needed, fill in *Actual start* and *Actual finish*, in the same way as the status date. The app calculates the field *Remaining* itself; you cannot change it here.
 
-A milestone has one field, *Actual date*.
+A milestone has one field, *Actual date*. If you type only a date for a milestone, here or in the table, it keeps the time it had in the schedule. Example: *Handover* is planned on Monday 16:00 and you type Wednesday; it becomes Wednesday 16:00. If the milestone was at the start or end of the working day, it goes to the start or end of the day you type. If Friday ends at 12:00, *Handover* on Friday becomes 12:00. If the milestone is in the middle of the day and the day you type ends before that time, it gets the end of that day: *Inspection* on Monday 14:00, recorded on that Friday, becomes Friday 12:00. If the day you type starts only after that time, it gets the start. If you type a time yourself, that time applies.
 
 **Choosing a percentage in the menu.** Useful for a quick state.
 
@@ -74,7 +74,7 @@ Every change to progress or the status date makes the schedule out of date: the 
 
 **Changing the duration of a running task.** The work done stays done and the percentage adjusts. A task of 5 work days at 60% that you set to 10 work days ends up at 30%. The app refuses a duration shorter than the work already done: *‘Build inner cavity leaf’ is already 60% done: a duration shorter than the work already done isn't possible. The duration was not changed.* In the table the cell reports *This duration is shorter than the work already done.*
 
-**The remaining duration is rounded.** The app rounds the remaining duration to whole work days. For a task of 2 work days, 50% and 75% both give a remainder of 1 work day.
+**The remaining duration is exact.** The app does not round the remaining duration to whole work days. For a task of 2 work days, 75% gives a remainder of 0.5 work day.
 
 **A phase.** A phase has no progress of its own. In the panel it says *Derived from the subtasks: change progress there. The summary task follows after calculating (F5).* In the table the cell reports *The progress of a summary task is derived from its subtasks and cannot be changed here.*
 

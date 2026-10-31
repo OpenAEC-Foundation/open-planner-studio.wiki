@@ -23,7 +23,7 @@ By default the table next to the Gantt shows *WBS*, *Task name* and *Duration*. 
 - **WBS** — the WBS code. Editable and required, but read-only while *WBS auto* is on.
 - **Work category** — the work category (*Construction*, *Installation*, *Demolition*, *Logistics*, *Inspection*, *Relocation*, *Renovation*, *Maintenance* or *Other*). Editable with a list.
 - **Custom work category** — the custom work category from the project, or a dash. Editable with a list of the project's custom work categories.
-- **Colour** — the stored colour of the task, as a colour code such as `#1a73e8`. Editable with a colour picker. It is stored in the IFC file, but no bar or report uses it; you set bar colours under *View › Baselines & progress › Bar colors*.
+- **Colour** — the stored colour of the task, as a colour code such as `#1a73e8`. Editable with a colour picker. It is stored in the IFC file, but no bar or report uses it; you set bar colours under *View › Bars › Bar colors*.
 - **Notes** — the notes as `✓ text; ○ text`. Editable as long as there is at most one note (you then edit its text); with more notes read-only.
 
 ## Planning
@@ -37,7 +37,7 @@ By default the table next to the Gantt shows *WBS*, *Task name* and *Duration*. 
 - **Hammock (derived duration)** — whether the task is a hammock. Editable, except on a milestone or summary task.
 - **Calendar** — the name of the task's calendar. Without its own calendar, the cell shows *Project calendar* followed by the name. Open the cell and choose a calendar by name; choose *Project calendar* to follow the project's calendar again. The stored value and copy/paste still use the calendar id, so identical names are not confused. An unknown id remains visible as a fallback and can be replaced by a valid choice.
 - **Duration type** — *Work time* (the duration counts in working days or working hours of the calendar) or *Elapsed time* (the duration counts in continuous clock time, without a calendar). Editable.
-- **Duration unit** — *Days* or *Hours*. Editable except on a summary task, hammock or milestone; switching only works if the conversion is exact and *Enable hour planning* is on.
+- **Duration unit** — *Days* or *Hours*. Editable except on a summary task, hammock or milestone; switching only works if the conversion is exact.
 - **Duration** — the duration of the task, in the unit of the task or according to *Duration display*. Editable: type `5d`, `12h` or `1h 30m`; also a number in the unit of the task. Read-only on a summary task, a hammock and a milestone with duration 0.
 - **Start** — the displayed start, the same date as the Gantt bar. For a task that has started, that is the actual start. Editable. A task with a predecessor that you give a new start gets the constraint *Start no earlier than (SNET)* on that date. Read-only on a summary task or hammock, unless manually scheduled, and on a task that has started (*This task has started; its start is the actual start. Change it through the progress.*).
 - **Finish** — the displayed finish. For a completed task, that is the actual finish. Editable: a new finish becomes a new duration. The app refuses it for a milestone, a task in elapsed time and a task with breaks, and for a finish before the start (*The finish lies before the start.*). Read-only on a summary task or hammock, unless manually scheduled, and on a completed task (*This task is complete; its finish is the actual finish. Change it through the progress.*).

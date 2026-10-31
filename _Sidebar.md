@@ -25,7 +25,7 @@ Step-by-step tutorials live in the app: install the Tutorials extension via Help
 - [Creating and assigning a calendar](Creating-and-assigning-a-calendar)
 - [Generating holidays and the construction holiday](Generating-holidays-and-the-construction-holiday)
 - [Setting up a resource calendar](Setting-up-a-resource-calendar)
-- [Turning on hour planning](Turning-on-hour-planning)
+- [Plan a task in hours](Plan-a-task-in-hours)
 - [Setting working times](Setting-working-times)
 - [Managing resources](Managing-resources)
 - [Assigning resources with a curve](Assigning-resources-with-a-curve)
