@@ -19,7 +19,7 @@ If you select another task while tracing, the path follows the new selection.
 ## Reading the result
 
 - Predecessors are gold, successors purple. In the Gantt the bars change colour, in the task list a stripe appears to the left of the row: solid for predecessors, dashed for successors. The chosen task has an outline.
-- A darker colour, in the task list a thicker stripe with bold text, marks the chain of **driving** relations: the relations that really determine the dates. What that means is explained in [Relations and lag](Relations-and-lag).
+- A darker colour, in the task list a thicker stripe with bold text, marks the chain of **driving** relations: the relations that really determine the dates. What that means is explained in [Table columns](Table-columns).
 - All tasks outside the path are dimmed. Relation lines that do not belong to the path are fainter and dotted.
 
 ## Pitfalls and what the app does
@@ -34,6 +34,6 @@ If you select another task while tracing, the path follows the new selection.
 
 ## See also
 
-- [Relations and lag](Relations-and-lag): why a relation is driving and how the app calculates a task's start date.
-- [Critical path and float](Critical-path-and-float): which chain decides the end of the project.
+- [Table columns](Table-columns): why a relation is driving and how the app calculates a task's start date.
+- [Calculation options and conventions](Calculation-options-and-conventions): which chain decides the end of the project.
 - [Adding relations](Adding-relations): adding a relation if you miss a connection in the path.

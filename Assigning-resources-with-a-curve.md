@@ -56,7 +56,7 @@ The curve only changes the distribution. The duration, the dates and the total s
 
 **Material.** For a material resource the units are the quantity per day, in the resource's unit, for example m³. Material does not count towards the task's duration.
 
-**A task type can adjust the duration.** If the task is on *Fixed work* or *Fixed units*, a second resource changes the task's duration. The schedule is then out of date; press **Calculate** (F5). See [Task types: duration, units and work](Task-types-duration-units-and-work).
+**A task type can adjust the duration.** If the task is on *Fixed work* or *Fixed units*, a second resource changes the task's duration. The schedule is then out of date; press **Calculate** (F5). See [Choosing a task type](Choosing-a-task-type).
 
 **A distribution of its own.** If the assignment already has an hour distribution of its own, the curve is disabled and shows *Contour*. Release that distribution first via *Hour distribution…*.
 
@@ -66,6 +66,6 @@ The curve only changes the distribution. The duration, the dates and the total s
 
 - [Adjusting the hour distribution](Adjusting-the-hour-distribution): setting the hours per day yourself.
 - [Resolving overallocation](Resolving-overallocation): what to do when a resource has too much to do on a day.
-- [Task types: duration, units and work](Task-types-duration-units-and-work): what happens to the duration when you change the units.
+- [Choosing a task type](Choosing-a-task-type): what happens to the duration when you change the units.
 - [Resource panel](Resource-panel): all fields and buttons of the resource panel.
 - De Vaart Apartment Complex: all five resource types, six of the eight curves and a tower crane with a capacity step from 30 August 2027.

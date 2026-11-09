@@ -4,7 +4,7 @@ Goal: make a calendar of your own, for example a six-day work week, and give it 
 
 ## When you need this
 
-A subcontractor also works on Saturdays. A crew works only Monday to Thursday. A task falls in a period in which only that task stands still. The project calendar then has the wrong work days. With a calendar of your own, the app calculates those tasks on the right days, and the rest stays on the project calendar. What the app does with a calendar exactly, you can read in [Calendars and working days](Calendars-and-working-days).
+A subcontractor also works on Saturdays. A crew works only Monday to Thursday. A task falls in a period in which only that task stands still. The project calendar then has the wrong work days. With a calendar of your own, the app calculates those tasks on the right days, and the rest stays on the project calendar. What the app does with a calendar exactly, you can read in [Calendar windows](Calendar-windows).
 
 ## Steps
 
@@ -63,7 +63,5 @@ Only the tasks without a calendar of their own move along.
 
 ## See also
 
-- [Calendars and working days](Calendars-and-working-days): how the app counts work days and which calendar wins.
-- [Days and hours](Days-and-hours): what the standard workday does.
 - [Setting up a resource calendar](Setting-up-a-resource-calendar): a calendar for a resource instead of a task.
 - [Calendar windows](Calendar-windows): all fields of the calendar windows.

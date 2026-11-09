@@ -19,6 +19,19 @@ An IFC file gives its file name to the tab. A project from another format gets i
 
 The app opens `.ifc`, `.csv`, `.xml` (MS Project XML or Primavera P6 XML), `.mpp` and `.xer`. For the last two there are separate steps in [Opening an MS Project file (.mpp)](Opening-an-MS-Project-file) and [Opening a Primavera P6 file (.xer)](Opening-a-Primavera-P6-file).
 
+### Dragging a file into the app
+
+1. Drag one or more files from your file manager or Finder onto the app window.
+2. While you drag, a grey layer covers the window, with *Drop to open* and *Project file or import*.
+3. Release the mouse button. Each file opens as with *Open*: in its own tab, in the order in which you dragged them. The last file is then the active tab. If the current tab was empty and unchanged, the first file opens in it.
+4. If a file shows the explanation of its format, the next file opens only after you close that explanation with *Got it*. This way each file gets its own explanation.
+
+A project with changes stays in its own tab; dragging replaces nothing. A dragged IFC file then works like an opened file: *Save* writes to it, except in browsers that only download, such as Firefox.
+
+A file in a format that the app does not know, such as a `.pdf`, does not open. You then see the message *Not opened: drawing.pdf. The app only opens IFC, XML, MPP, XER and CSV.* The other files from the same drag open as usual.
+
+If a dialog or question is open, dragging opens nothing. If you open a dialog while the app is still reading a large file, that file opens only when you close the dialog. In the browser, the mouse pointer then shows a no-entry sign. In the desktop app, the message *Not opened: plan.ifc. Close the open dialog first.* appears.
+
 ### Opening a recent project
 
 Choose *Home › File › Recent* and click a file in the list, or choose *File › Recent*. The list keeps the last ten files that you opened, saved or exported. Here too, a file that is not IFC is followed by the explanation of its format. The desktop app shows the path for each file, a browser only the name.
@@ -58,7 +71,7 @@ Click the cross on the tab, or choose *File › Close project*. If the project h
 
 **Chrome and Edge ask for permission.** At the first *Save* of a file you opened, the browser asks whether the app may write to it. If you refuse, the app opens a window in which you choose a new file. In Chrome and Edge you also get that window if writing to the existing file fails, for example because the file disappeared or is locked.
 
-**A message about duplicate ids or relations that do not count.** After opening, a message can stay on screen. If it says *Objects with a duplicate id in this file*, each duplicate object got its own id and references point to the first occurrence. Check relations and assignments then. If it says *relation(s) could not be included in the calculation*, the relation sat on a summary task and has no effect, for example a task linked to its own summary. The file itself stays unchanged. See [Relations](Relations-and-lag) for what a relation on a summary task does.
+**A message about duplicate ids or relations that do not count.** After opening, a message can stay on screen. If it says *Objects with a duplicate id in this file*, each duplicate object got its own id and references point to the first occurrence. Check relations and assignments then. If it says *relation(s) could not be included in the calculation*, the relation sat on a summary task and has no effect, for example a task linked to its own summary. The file itself stays unchanged. See [Adding relations](Adding-relations) for what a relation on a summary task does.
 
 **Saving can fail.** If saving gives an error, the app reports *Failed to save*, with the reason. In Chrome and Edge this error notification appears before the window in which you can choose another file. If you cancel that window, your project stays open and marked *Unsaved*. If saving to the other file succeeds, that marker disappears and your project uses that file from then on. Changes you made while saving remain marked *Unsaved*. The error notification about the earlier attempt stays until you close it. If the second attempt also fails, the same notification shows the latest reason.
 

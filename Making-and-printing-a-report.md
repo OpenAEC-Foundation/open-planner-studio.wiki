@@ -42,10 +42,11 @@ The ribbon of the Report tab has no Calculate button, but F5 works here just fin
 
 ### 4. Adjust the report
 
-Under *Settings* are the choices for the Gantt chart and the Resource diagram. Look-ahead, Critical & near-critical, Progress report, Schedule health, Resource loading, Resource assignments and WBS summary only have *Paper:* and *Orientation:*, plus a *Report options* block with the choices of that report. The Milestone overview and the Variance have no choices of their own. For the period of a report see [Choosing the reporting period](Choosing-the-reporting-period).
+Under *Settings* are the choices for the Gantt chart and the Resource diagram. Look-ahead, Critical & near-critical, Progress report, Schedule health, Resource loading, Resource assignments and WBS summary only have *Paper:*, *Orientation:* and *Font:*, plus a *Report options* block with the choices of that report. The Milestone overview and the Variance have no choices of their own. For the period of a report see [Choosing the reporting period](Choosing-the-reporting-period).
 
 - *Paper:* and *Orientation:* determine the sheet. By default this is A3 landscape, which is handy for a construction schedule, but not every printer prints A3. If you have an A4 printer, choose A4 now: the app then lays out the pages for A4, instead of you having to shrink them later.
 - With the Resource diagram, the checkbox *Each resource on a new page* gives a sheet per crew.
+- *Font:* chooses the font of all reports: *Inter* (default), *Liberation Sans* (like Arial), *Carlito* (like Calibri) or *Liberation Serif* (like Times New Roman). The choice applies to every report, like the paper.
 - *Font size:* (90% to 125%) makes text and table larger or smaller. A larger font leaves less room for the timeline.
 - *Follow view (filter, grouping, sort)* only appears for the Gantt chart. By default the whole task tree goes on paper. With this checkbox the report draws exactly the rows you see on screen, including collapsed phases, for example only the critical tasks from a layout. How to make such a view is in [Creating and using a layout](Creating-and-using-a-layout).
 - *Show baseline overlay* shows the active baseline next to the current bars. With *Status line:* you choose a *Status date line* or a *Progress line*.
@@ -59,7 +60,7 @@ The other reports are shown on screen as a table. What you see is what ends up i
 
 ### 6. Export to PDF
 
-Click **Print** in the ribbon, or **Export PDF** at the bottom of the left column. Both buttons export the selected report with your current settings to PDF. The suggested file name is the project name followed by the kind of report, for the Gantt chart for example *Extension house-schedule.pdf*. The report part follows the interface language: a progress report gets `-progress.pdf` in English and `-voortgang.pdf` in Dutch. The project name stays the same; previously saved files are not renamed.
+Click **Export PDF** at the bottom of the left column. The button exports the selected report with your current settings to PDF. The suggested file name is the project name followed by the kind of report, for the Gantt chart for example *Extension house-schedule.pdf*. The report part follows the interface language: a progress report gets `-progress.pdf` in English and `-voortgang.pdf` in Dutch. The project name stays the same; previously saved files are not renamed.
 
 - In the desktop app, and in a browser that has a save dialog for files, you choose where the PDF goes. If you close that dialog without saving, nothing happens.
 - In a browser without such a dialog, the browser puts the PDF in your downloads folder.
@@ -70,7 +71,7 @@ Open the PDF in your PDF reader and print it there. If you print an A3 PDF on an
 
 ## Pitfalls and what the app does
 
-**Print exports; Ctrl+P opens Report.** The *Print* button in the *Report* group exports the configured report to PDF, just like *Export PDF*. Ctrl+P takes you to the Report tab; it does not start an export. There is no separate print command in the app: the way to paper goes through the PDF. If Ctrl+P does not work (see step 1), the print dialog of the browser opens in the browser, and that prints the screen, not the report.
+**Ctrl+P opens Report.** Ctrl+P takes you to the Report tab; it does not start an export. You export with *Export PDF*. There is no separate print command in the app: the way to paper goes through the PDF. If Ctrl+P does not work (see step 1), the print dialog of the browser opens in the browser, and that prints the screen, not the report.
 
 **Company: overtyping is not kept.** The *Company:* field of the Gantt chart starts with the company from the project settings. What you type over it is not kept. You cannot type in *Author:* here. You change both with *Settings › Project › Project settings*, in the fields *Client/organization* and *Author*, and confirm with *Apply*.
 
@@ -84,7 +85,7 @@ Open the PDF in your PDF reader and print it there. If you print an A3 PDF on an
 
 **Paper currently applies to all reports.** There is one choice for *Paper:* and *Orientation:*, shared by all reports. The Milestone overview and the Variance have no paper choice of their own: they use what you set in another report, A3 landscape by default. So choose the paper first in a report that offers it, for example the Gantt chart, and then go back.
 
-**The settings apply to all projects.** Paper, font size, period and the other choices are remembered by the app on this device, for all your projects. They do not belong to the project file.
+**The settings apply to all projects.** Paper, font, font size, period and the other choices are remembered by the app on this device, for all your projects. They do not belong to the project file.
 
 ## See also
 
@@ -92,5 +93,5 @@ Open the PDF in your PDF reader and print it there. If you print an A3 PDF on an
 - [Creating and using a layout](Creating-and-using-a-layout): first filter or group, then print with *Follow view*.
 - [Saving and managing a baseline](Saving-and-managing-a-baseline): the snapshot the Variance compares with.
 - [Resolving overallocation](Resolving-overallocation): what to do when Resource loading shows overloaded weeks.
-- [Critical path and float](Critical-path-and-float): why an activity is critical or near-critical.
+- [Calculation options and conventions](Calculation-options-and-conventions): why an activity is critical or near-critical.
 - [Report types](Report-types): all report types and their options.

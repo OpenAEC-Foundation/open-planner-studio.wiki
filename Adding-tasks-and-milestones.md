@@ -98,7 +98,6 @@ A new task does not change the other dates yet. The status bar says *Out of date
 - [Adjusting the structure](Adjusting-the-structure): indent and move tasks and keep the WBS numbers up to date.
 - [Adding relations](Adding-relations): link tasks together.
 - [Selecting, deleting and undoing tasks](Selecting-deleting-and-undoing-tasks): take a task away again.
-- [Critical path and float](Critical-path-and-float): what the app calculates once there are relations.
 - [Task dialog and properties panel](Task-dialog-and-properties-panel): all fields of a task.
 - [New project and Project settings](New-project-and-Project-settings): starting with a phasing template.
 - [Right-click menus](Right-click-menus): all items of the menu on a task.

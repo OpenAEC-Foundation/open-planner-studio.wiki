@@ -22,7 +22,7 @@ runs as a desktop app on Windows, macOS and Linux, and directly in your browser.
 The manual is organised by what you want to do at that moment:
 
 - **How-to guides** — get one task done, step by step. Start with [Adding tasks and milestones](Adding-tasks-and-milestones), [Adding relations](Adding-relations), [Creating and assigning a calendar](Creating-and-assigning-a-calendar), [Managing resources](Managing-resources), [Updating progress](Updating-progress) and [Making and printing a report](Making-and-printing-a-report); the sidebar lists them all.
-- **Explanation** — understand why the schedule comes out the way it does: [Planning well](Planning-well), [Critical path and float](Critical-path-and-float), [Relations and lag](Relations-and-lag), [Calendars and working days](Calendars-and-working-days), [Work rules: duration, units and work](Task-types-duration-units-and-work), [Resource leveling](Resource-leveling), [Progress, status date and baseline](Progress-status-date-and-baseline) and more.
+- **Explanation** — understand how the app calculates and stores your schedule: [Calculation profiles and conventions](Calculation-profiles-and-conventions), [Why a task moves](Why-a-task-moves), [Files and formats](Files-and-formats) and [Dates as recorded](Dates-as-recorded).
 - **Reference** — look something up: [The ribbon, tab by tab](The-ribbon-tab-by-tab), [Task dialog and properties panel](Task-dialog-and-properties-panel), [Settings](App-settings), [Keyboard shortcuts](Keyboard-shortcuts), [Import and export formats](Import-and-export-formats) and more.
 - **[Changelog](Changelog)** — notable changes per release.
 

@@ -6,7 +6,7 @@ What is actually in the file you save? And what happens to your schedule when yo
 
 Open Planner Studio has one file format of its own: **IFC**, an open exchange format for construction information from buildingSMART. The app writes the IFC schema of the project, by default IFC 4.3 ADD2 (see [Choosing the IFC schema](Choosing-the-IFC-schema)); in the export list it is called *IFC*. There is no second, proprietary project file. *Save* writes your whole project as an IFC file (`.ifc`) and *Open* reads such a file back. Want to see what goes into the file? The *IFC* tab is an editor that shows the IFC text of your project; *Generate IFC* refreshes that text and *Copy* puts it on the clipboard. If you change the text, *Apply* loads it as your project. That fully replaces the project in that tab.
 
-All other formats are **adapters**: translators between the model of another program and that of the app. The app reads CSV, MS Project XML, Primavera P6 XML, MS Project files (`.mpp`) and Primavera files (`.xer`). It writes CSV, MS Project XML, Primavera P6 XML and two progress sheets. You cannot export to `.mpp` or `.xer`.
+All other formats are **adapters**: translators between the model of another program and that of the app. The app reads CSV, MS Project XML, Primavera P6 XML, MS Project files (`.mpp`) and Primavera files (`.xer`). It writes CSV, MS Project XML, Primavera P6 XML, Primavera files (`.xer`) and two progress sheets. You cannot export to `.mpp`.
 
 Why does that distinction matter? A translator can only carry over what both sides know. The app's IFC file keeps everything that belongs to your project. Every other format lacks part of it, and that part is left behind.
 
@@ -44,11 +44,11 @@ Every adapter carries over what its format knows.
 
 **MS Project XML** carries over tasks, relations, calendars, resources, assignments, constraints, deadlines and the status date. Of your baselines only the active one goes along. Activity codes, custom fields, notes and external links do not go along. A second constraint on a task does not go along. A constraint *Must start on (MSO)* or *Must finish on (MFO)* without the choice *Mandatory (pin logic)* comes back as *Start no earlier than (SNET)* or *Finish no earlier than (FNET)*. *Manually scheduled* and the *Leveling delay* of a task do not come back. A hammock becomes an ordinary task with calculated dates.
 
-**Primavera P6 XML** carries over tasks, relations, calendars, resources, assignments, constraints and the status date. Baselines and deadlines do not go along, and neither do activity codes, custom fields, notes and external links. A hammock becomes an ordinary task here too. P6 has no lag in percentages: the app converts such a lag to a fixed number of days. A lag in calendar days becomes a lag in working days.
+**Primavera P6 XML** carries over tasks, relations, calendars, resources, assignments, constraints and the status date. Baselines and deadlines do not go along, and neither do activity codes, custom fields, notes and external links. A hammock goes along as *Level of Effort*, as in an `.xer`. P6 has no lag in percentages: the app converts such a lag to a fixed number of days. A lag in calendar days becomes a lag in working days.
 
 **CSV** is a task list. The file has these columns for each task: task id, WBS, level, name, duration, start, finish, predecessors, work category, the id of a custom work category (`OPS Custom Task Type ID`), status, completion, actual start and finish, critical, total float and description. Resources, assignments, calendars, constraints, deadlines, baselines and the status date are not in it. The column headings are always in English.
 
-**Only IFC carries the calculation profile and the calculation options.** If you export to CSV, MS Project XML or Primavera P6 XML, the profile is not in the file; of the calculation options, MS Project XML writes at most the critical threshold. Such a file reopens as *Open Planner Studio*. If your project calculated with *Primavera P6* or *Microsoft Project*, for example because it came from an `.xer` or `.mpp`, the dates can shift because of that. What a calculation profile is, is explained in [Calculation profiles and conventions](Calculation-profiles-and-conventions).
+**Only IFC carries the calculation profile and all calculation options.** If you export to CSV or MS Project XML, the profile is not in the file; of the calculation options, MS Project XML writes at most the critical threshold. Such a file reopens as *Open Planner Studio*. An `.xer` and a Primavera P6 XML reopen as *Primavera P6*, with the scheduling settings of P6 that are in the file. If your project calculated with *Primavera P6* or *Microsoft Project*, for example because it came from an `.xer` or `.mpp`, the dates can shift because of that. What a calculation profile is, is explained in [Calculation profiles and conventions](Calculation-profiles-and-conventions).
 
 If your project comes from a Primavera file (`.xer`), even if you saved it as IFC in between, the app reports after an export to CSV, MS Project XML or P6 XML: *Exporting to CSV loses XER source information.* For MS Project XML it says *MSPDI* instead of *CSV*, for P6 XML it says *P6*. You do not get that message for IFC: the IFC file carries Primavera's source file along. See [Opening a Primavera P6 file (.xer)](Opening-a-Primavera-P6-file).
 
@@ -95,7 +95,7 @@ Without that constraint the example itself also ends on 2 July 2027. So the diff
 
 **Opening an export again does not always give the same schedule.** The app always recalculates on opening, with the calculation profile that belongs to the format. If logic is missing, like the constraint in the CSV example, or the profile calculates differently, the outcome changes.
 
-**An export is also in Recent.** On the desktop and in browsers with file access, an export ends up in *Recent*, just like a saved project (the progress sheets do not). If you open it there, it opens as an import of that format.
+**An export is also in Recent.** On the desktop and in browsers with file access, an export ends up in *Recent*, just like a saved project (the progress sheet does not). If you open it there, it opens as an import of that format.
 
 **Saving is not the same as crash recovery.** Crash recovery helps after a crash, but does not replace saving. So save before you close a tab or the app.
 
@@ -104,8 +104,8 @@ Without that constraint the example itself also ends on 2 July 2027. So the diff
 - [Opening and saving a file](Opening-and-saving-a-file): the steps for open, save and save as.
 - [Exporting](Exporting): choosing a format and what you get.
 - [Dates as recorded](Dates-as-recorded): why an imported schedule can show other dates.
-- [Constraints and deadlines](Constraints-and-deadlines): what a constraint does, and so what disappears if it is missing.
-- [Relations and lag](Relations-and-lag): what a lag is and how the app calculates it.
+- [Task dialog and properties panel](Task-dialog-and-properties-panel): what a constraint does, and so what disappears if it is missing.
+- [Adding relations](Adding-relations): what a lag is and how the app calculates it.
 - [Creating a hammock](Creating-a-hammock): what a hammock is, which an export writes as an ordinary task.
 - [Codes and custom fields](Codes-and-custom-fields): activity codes and custom fields, which only IFC keeps.
 - [External relations to another project](External-relations-to-another-project): links that MS Project XML and P6 XML do not carry.

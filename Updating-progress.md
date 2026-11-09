@@ -4,7 +4,7 @@ Goal: put the actual state of the work into the schedule and recalculate the sch
 
 ## When you need this
 
-You update progress at fixed moments, for example every Friday when the site manager reports the state. That way the schedule sees what has actually happened and calculates the remaining work from the status date. Why the app does it this way is explained in [Progress, status date and baseline](Progress-status-date-and-baseline).
+You update progress at fixed moments, for example every Friday when the site manager reports the state. That way the schedule sees what has actually happened and calculates the remaining work from the status date.
 
 ## Steps
 
@@ -31,7 +31,7 @@ Choose the way that suits your situation. They give the same result.
 2. Drag the slider *Progress (%)* to the percentage that is done.
 3. If needed, fill in *Actual start* and *Actual finish*, in the same way as the status date. The app calculates the field *Remaining* itself; you cannot change it here.
 
-A milestone has one field, *Actual date*. If you type only a date for a milestone, here or in the table, it keeps the time it had in the schedule. Example: *Handover* is planned on Monday 16:00 and you type Wednesday; it becomes Wednesday 16:00. If the milestone was at the start or end of the working day, it goes to the start or end of the day you type. If Friday ends at 12:00, *Handover* on Friday becomes 12:00. If the milestone is in the middle of the day and the day you type ends before that time, it gets the end of that day: *Inspection* on Monday 14:00, recorded on that Friday, becomes Friday 12:00. If the day you type starts only after that time, it gets the start. If you type a time yourself, that time applies.
+A milestone has one field, *Actual date*. If you type only a date for a milestone, here or in the table, it keeps the time it had in the schedule. Example: *Handover* is planned on Monday 16:00 and you type Wednesday; it becomes Wednesday 16:00. If the milestone was at the start or end of the working day, it goes to the start or end of the day you type. If Friday ends at 12:00, *Handover* on Friday becomes 12:00. If the milestone is in the middle of the day and the day you type ends before that time, it gets the end of that day: *Inspection* on Monday 14:00, recorded on that Friday, becomes Friday 12:00. If the day you type starts only after that time, it gets the start. If the milestone was outside working hours, for example at a manually fixed moment, it gets the nearest edge of the day you type: the end if it was too late, the start if it was too early. Example: working hours Mon–Thu 07:00–16:00 and Fri 07:00–12:00. *Handover* was on Monday 18:00; recorded on Friday 5 June, it becomes Friday 12:00. If it was on Monday 05:00, it becomes Friday 07:00. If you type a time yourself, that time applies.
 
 **Choosing a percentage in the menu.** Useful for a quick state.
 
@@ -72,9 +72,15 @@ Every change to progress or the status date makes the schedule out of date: the 
 
 **A percentage below 100%.** If you set a completed task back below 100%, the actual finish is dropped. If you clear only the actual finish, the percentage goes to 0 and the task stays *In progress*. If you want the task to count as not started again, also clear the actual start, or choose *Not started* at *Status* in the table.
 
+**0% with an actual start.** If a task has an actual start, it counts as started, even at 0%. The remaining work is then the full duration, unless you enter another value at *Remaining* in the table. Clear the actual start to make it count as not started again.
+
 **Changing the duration of a running task.** The work done stays done and the percentage adjusts. A task of 5 work days at 60% that you set to 10 work days ends up at 30%. The app refuses a duration shorter than the work already done: *‘Build inner cavity leaf’ is already 60% done: a duration shorter than the work already done isn't possible. The duration was not changed.* In the table the cell reports *This duration is shorter than the work already done.*
 
 **The remaining duration is exact.** The app does not round the remaining duration to whole work days. For a task of 2 work days, 75% gives a remainder of 0.5 work day.
+
+**Progress without a status date.** If the project has progress but no status date, for example after you cleared it with the cross, the app calculates a running task forward with its remaining duration but backward with its full duration. The float then comes out negative and the task looks critical. A completed task can then be critical too. Set the status date again.
+
+**Dragging a started bar.** The start of a started task is the actual start and does not move. For a completed task the start and finish do not move. The app then reports, for example, *'…' has started: its start is the actual start and does not move. Change it through the progress.* Change the *Actual start* or the *Actual finish* instead.
 
 **A phase.** A phase has no progress of its own. In the panel it says *Derived from the subtasks: change progress there. The summary task follows after calculating (F5).* In the table the cell reports *The progress of a summary task is derived from its subtasks and cannot be changed here.*
 
@@ -84,7 +90,6 @@ Every change to progress or the status date makes the schedule out of date: the 
 
 ## See also
 
-- [Progress, status date and baseline](Progress-status-date-and-baseline): how the app calculates the remaining work and the status date, with a worked example.
 - [Importing progress from a spreadsheet](Importing-progress-from-a-spreadsheet): reading in progress for many tasks at once.
 - [Choosing the progress mode](Choosing-the-progress-mode): what the app does with a task that has started while its predecessor is still running.
 - [Saving and managing a baseline](Saving-and-managing-a-baseline): recording the original schedule to compare progress with.

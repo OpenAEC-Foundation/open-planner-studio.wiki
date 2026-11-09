@@ -62,20 +62,10 @@ Step-by-step tutorials live in the app: install the Tutorials extension via Help
 
 **Explanation**
 
-- [Planning well](Planning-well)
-- [Critical path and float](Critical-path-and-float)
-- [Relations and lag](Relations-and-lag)
-- [Constraints and deadlines](Constraints-and-deadlines)
-- [Calendars and working days](Calendars-and-working-days)
-- [Days and hours](Days-and-hours)
-- [Task types: duration, units and work](Task-types-duration-units-and-work)
-- [Resource leveling](Resource-leveling)
-- [Progress, status date and baseline](Progress-status-date-and-baseline)
+- [Why a task moves](Why-a-task-moves)
 - [Calculation profiles and conventions](Calculation-profiles-and-conventions)
 - [Files and formats](Files-and-formats)
 - [Dates as recorded](Dates-as-recorded)
-- [The resource library](The-resource-library)
-- [How the MCP link works](How-the-MCP-link-works)
 
 **Reference**
 
@@ -94,6 +84,7 @@ Step-by-step tutorials live in the app: install the Tutorials extension via Help
 - [Import and export formats](Import-and-export-formats)
 - [Report types](Report-types)
 - [Extension permissions](Extension-permissions)
+- [macOS window and menu bar](macOS-window-and-menu-bar)
 
 **Project**
 

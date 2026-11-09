@@ -53,4 +53,4 @@ A task that was in hours comes back as a day task, with its duration converted t
 
 - [Adjusting the structure](Adjusting-the-structure): move or indent the inserted branch.
 - [Adding relations](Adding-relations): create relations inside a branch yourself before you save it.
-- [Critical path and float](Critical-path-and-float): what happens to the inserted branch after Calculate.
+- [Why a task moves](Why-a-task-moves): what happens to the inserted branch after Calculate.
