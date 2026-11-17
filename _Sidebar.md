@@ -29,6 +29,7 @@ Step-by-step tutorials live in the app: install the Tutorials extension via Help
 - [Setting working times](Setting-working-times)
 - [Managing resources](Managing-resources)
 - [Assigning resources with a curve](Assigning-resources-with-a-curve)
+- [Assigning a fixed amount](Assigning-a-fixed-amount)
 - [Adjusting the hour distribution](Adjusting-the-hour-distribution)
 - [Choosing a task type](Choosing-a-task-type)
 - [Resolving overallocation](Resolving-overallocation)

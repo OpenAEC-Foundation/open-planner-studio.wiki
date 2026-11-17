@@ -58,6 +58,8 @@ A change takes effect immediately. There is no *Apply* button and no *Cancel*.
 
 **Use task types** — the task type and work fields in the app. Default: off. Effect: on shows the *Task type* field on a task and the work column for the assignments, and makes the table column *Task type* available. Off hides them; duration and units stay and the work follows. A project that already contains task type or work data, for example from an `.mpp` or `.xer` file, always shows them, even if the setting is off. Where: *Planning*, under *Calculation*. See [Choosing a task type](Choosing-a-task-type).
 
+**Dissolve on a summary task** — what *Dissolve* does with a summary task. Choose from *The whole phase, with subtasks* and *Only the summary row*. Default: *The whole phase, with subtasks*. Effect: the whole phase removes the summary task with all its subtasks, like *Delete*, and links every predecessor from outside the phase to every successor outside the phase. Only the summary row removes just the summary task: its subtasks move up one level, into its place, and its own relations move to the first and last subtasks, with their type and lag. Where: *Planning*. See [Selecting, deleting and undoing tasks](Selecting-deleting-and-undoing-tasks).
+
 ## Advanced tab
 
 **Show an explanation after opening** — one checkbox per format: *Primavera file (.xer)*, *MS Project file (.mpp)*, *MS Project XML*, *Primavera P6 XML* and *CSV file*. Default: all on. Effect: on shows a window with a short explanation of the format after you open such a file: what the app took over, what it did not, and how saving and writing back work. *Don't show again for …* in that window clears the checkbox here; here you turn it back on. An IFC file, an example and a project that an MCP client or an extension opens never get this explanation. Where: *Advanced*, under *Show an explanation after opening*. See [Opening and saving a file](Opening-and-saving-a-file).
@@ -84,6 +86,10 @@ An automatically detected update waits until the welcome screens and any active 
 
 **Show classic view buttons** — a replaced feature, under *Legacy features*. Default: off. Effect: on puts a group *Display* back on the *View* tab with the separate buttons *Columns…*, *Filter…*, *Group…* and *Sort…*. They have been replaced by the plus in the table header, the layout buttons and the layout window. Where: *Advanced*, under *Legacy features*.
 
+**Experimental** — click the version number repeatedly for 5 seconds to show this hidden section. Every experimental feature has a toggle and is off by default. The app remembers your choices on this device. *Hide* hides the section and keeps the choices.
+
+**Open IFC with a building model** — in the *Experimental* section. When on, also opens IFC files with a building model or data from other programs. Saving a file with such foreign content remains blocked. You can still save your own schedule file without foreign content, even when you have not changed a task.
+
 ## Remembered display choices outside the panel
 
 The app also keeps these choices on this device, but you set them at the item itself, not in the settings panel.
@@ -98,7 +104,9 @@ The app also keeps these choices on this device, but you set them at the item it
 
 **Float band** — the float as a band behind non-critical bars; not for completed tasks. Default: on. Where: *View › Bars › Float band*.
 
-**Bar colors** — what the colour of a bar depends on. Choose from *Critical path*, *Per task — automatic* and *By category*. Default: *Critical path*. In it, critical bars are red by default, near-critical amber and the others blue. Effect: applies to the Gantt and the report at the same time. Where: *View › Bars › Bar colors*.
+**Dates beside bars** — the start date to the left and the finish date to the right of each bar, in the date notation. Default: off. Where: *View › Bars › Dates beside bars*.
+
+**Bar colors** — what the colour of a bar depends on. Choose from *Critical path*, *Per task — automatic* and *By category*. Default: *Critical path*. In it, critical bars are red by default, near-critical amber and the others blue. Effect: the Gantt on screen. The report has its own bar colours; only with *As in the view* does it follow this choice. Where: *View › Bars › Bar colors*.
 
 **Histogram** — the histogram strip under the Gantt. Default: off. Where: *Resources › Histogram › Histogram*, *View › Panels › Histogram* or Ctrl+Shift+H. You set the height of the strip (default 160 pixels, between 80 and 480) by dragging its edge.
 
