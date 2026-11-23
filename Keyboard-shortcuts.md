@@ -46,6 +46,8 @@ The built app (desktop and the web version on the site) also blocks a number of 
 
 **Ctrl+A** — *Select all*: selects all tasks. Not in a dialog.
 
+**Ctrl+F2** — *Link selected tasks in a chain*: creates a Finish-Start relation without lag between each selected task and the next, in the order of the list on screen. Only with at least two tasks selected, all of them visible. Not in a dialog. Not in *File*, not on the *Report* and *IFC* tabs and not while the full resource panel is open, because the task list is not in view there. See [Creating relations](Adding-relations).
+
 **Esc** — *Clear selection*: clears the selection and at the same time switches off relation mode, split mode and path tracing, and closes the task dialog and the project overview. During the presentation, Esc only closes the presentation (see *View*). In an input field Esc does none of this.
 
 ## Structure
@@ -127,6 +129,26 @@ These keys work in the task grid (on the *Table* tab and in the table to the lef
 **Esc** (while editing) — cancels editing without keeping the input.
 
 The resource table has its own key handling between the input fields; that is not in this list.
+
+## Date field and calendar
+
+These keys are not in the *Keyboard shortcuts* window. They work in every date field and in a date cell of the table that you are editing. See [Entering a date](Entering-a-date).
+
+**Alt+↓** (in a date field) — opens the calendar. So in a date field Alt+↓ does not move a task.
+
+**Left and right arrow** (in the calendar) — a day back or forward; the other way round in a language that reads right to left.
+
+**Up and down arrow** (in the calendar) — a week back or forward.
+
+**Home** and **End** (in the calendar) — the first or last day of the week.
+
+**Page Up** and **Page Down** (in the calendar) — a month back or forward. With Shift a year.
+
+**Enter** or **space** (in the calendar) — picks the day. In a dialog, Enter then does not confirm the dialog.
+
+**Esc** (in the calendar) — closes the calendar without a choice. The dialog or cell around it stays open.
+
+**Tab** and **Shift+Tab** (in the calendar) — go round the buttons of the calendar and the day.
 
 ## Dialogs and other windows
 

@@ -16,6 +16,7 @@ Step-by-step tutorials live in the app: install the Tutorials extension via Help
 - [Saving and inserting WBS templates](Saving-and-inserting-WBS-templates)
 - [Codes and custom fields](Codes-and-custom-fields)
 - [Splitting a task](Splitting-a-task)
+- [Entering a date](Entering-a-date)
 - [Moving a project](Moving-a-project)
 - [Selecting, deleting and undoing tasks](Selecting-deleting-and-undoing-tasks)
 - [Tracing a path](Tracing-a-path)
