@@ -23,6 +23,7 @@ Step-by-step tutorials live in the app: install the Tutorials extension via Help
 - [External relations to another project](External-relations-to-another-project)
 - [Setting a constraint or deadline](Setting-a-constraint-or-deadline)
 - [Creating a hammock](Creating-a-hammock)
+- [Manually scheduling a task](Manually-scheduling-a-task)
 - [Creating and assigning a calendar](Creating-and-assigning-a-calendar)
 - [Generating holidays and the construction holiday](Generating-holidays-and-the-construction-holiday)
 - [Setting up a resource calendar](Setting-up-a-resource-calendar)
