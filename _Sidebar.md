@@ -41,6 +41,7 @@ Step-by-step tutorials live in the app: install the Tutorials extension via Help
 - [Importing progress from a spreadsheet](Importing-progress-from-a-spreadsheet)
 - [Choosing the progress mode](Choosing-the-progress-mode)
 - [Making and printing a report](Making-and-printing-a-report)
+- [Setting up a house style](Setting-up-a-house-style)
 - [Choosing the reporting period](Choosing-the-reporting-period)
 - [Creating and using a layout](Creating-and-using-a-layout)
 - [Adjusting table columns](Adjusting-table-columns)
