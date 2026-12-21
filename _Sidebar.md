@@ -38,6 +38,7 @@ Step-by-step tutorials live in the app: install the Tutorials extension via Help
 - [Choosing or building a calculation profile](Choosing-or-building-a-calculation-profile)
 - [Saving and managing a baseline](Saving-and-managing-a-baseline)
 - [Updating progress](Updating-progress)
+- [Updating the schedule from a weekly list](Updating-the-schedule-from-a-weekly-list)
 - [Importing progress from a spreadsheet](Importing-progress-from-a-spreadsheet)
 - [Choosing the progress mode](Choosing-the-progress-mode)
 - [Making and printing a report](Making-and-printing-a-report)

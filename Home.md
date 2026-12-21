@@ -26,7 +26,7 @@ The manual is organised by what you want to do at that moment:
 - **Reference** — look something up: [The ribbon, tab by tab](The-ribbon-tab-by-tab), [Task dialog and properties panel](Task-dialog-and-properties-panel), [Settings](App-settings), [Keyboard shortcuts](Keyboard-shortcuts), [Import and export formats](Import-and-export-formats) and more.
 - **[Changelog](Changelog)** — notable changes per release.
 
-The same manual is built into the app (**Help**, or **F1**), in all 28 interface languages.
+The same manual is built into the app (**Help**, or **F1**), in 28 of the 29 interface languages; with Português (Brasil) it opens in Português.
 English and Dutch are the sources; an article that is not yet translated shows the English text with a short notice.
 
 ## Contribute
